@@ -1,0 +1,32 @@
+<div
+  class="multiplier-wrapper"
+  [class.crashed]="phase === 'crashed'"
+  [class.running]="phase === 'running'"
+>
+  <!-- Background glow ring -->
+  <div class="glow-ring" [class.active]="phase === 'running'"></div>
+
+  <!-- Main multiplier -->
+  <div class="multiplier-container" [class.shake]="didJustCrash">
+    <div class="multiplier-value" [style.color]="getMultiplierColor()">
+      {{ displayMultiplier }}
+    </div>
+    <div class="multiplier-suffix">x</div>
+  </div>
+
+  <!-- Cashout badge -->
+  <div class="cashout-badge" *ngIf="cashoutMultiplier !== null && phase !== 'crashed'">
+    <span class="cashout-icon">✓</span>
+    Cashed out &#64; {{ cashoutMultiplier | number:'1.2-2' }}x
+  </div>
+
+  <!-- Betting countdown visual -->
+  <div class="betting-prompt" *ngIf="phase === 'betting'">
+    <div class="pulse-rings">
+      <div class="pulse-ring ring-1"></div>
+      <div class="pulse-ring ring-2"></div>
+      <div class="pulse-ring ring-3"></div>
+    </div>
+    <span class="betting-text">NEXT ROUND STARTING</span>
+  </div>
+</div>

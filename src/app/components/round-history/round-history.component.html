@@ -1,0 +1,15 @@
+<div class="history-container" *ngIf="crashHistory.length > 0">
+  <div class="history-label">RECENT CRASHES</div>
+
+  <div class="history-chips">
+    <div
+      *ngFor="let mult of crashHistory; trackBy: trackByIndex"
+      class="history-chip"
+      [class.chip-low]="mult < 2"
+      [class.chip-mid]="mult >= 2 && mult < 5"
+      [class.chip-high]="mult >= 5"
+    >
+      {{ mult | number:'1.2-2' }}x
+    </div>
+  </div>
+</div>

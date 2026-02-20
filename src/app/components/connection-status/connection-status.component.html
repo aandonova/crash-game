@@ -1,0 +1,19 @@
+<div
+  class="connection-banner"
+  *ngIf="connectionState !== 'connected'"
+  [class]="'state-' + connectionState"
+>
+  <div class="banner-content">
+    <span class="conn-icon">{{ getIcon() }}</span>
+    <span class="conn-text">{{ getStatusText() }}</span>
+    <span class="conn-spinner" *ngIf="isLoading"></span>
+  </div>
+
+  <button
+    class="reconnect-btn"
+    *ngIf="connectionState === 'disconnected'"
+    (click)="reconnect.emit()"
+  >
+    RECONNECT
+  </button>
+</div>

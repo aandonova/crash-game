@@ -1,0 +1,135 @@
+.multiplier-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 220px;
+}
+
+.glow-ring {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+
+/* ✅ вместо &.active */
+.glow-ring.active {
+  border-color: rgba(0, 255, 136, 0.15);
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.1),
+    inset 0 0 40px rgba(0, 255, 136, 0.05);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.multiplier-container {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.15s ease;
+}
+
+/* ✅ вместо &.shake */
+.multiplier-container.shake {
+  animation: crash-shake 0.6s ease-out;
+}
+
+.multiplier-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  text-shadow: 0 0 40px currentColor;
+  letter-spacing: -2px;
+}
+
+.multiplier-suffix {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+  align-self: flex-end;
+  padding-bottom: 8px;
+}
+
+.cashout-badge {
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.4);
+  border-radius: 20px;
+  color: var(--accent-green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: var(--glow-green);
+  animation: float-in 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cashout-icon {
+  font-size: 1rem;
+}
+
+.betting-prompt {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0.7;
+}
+
+.pulse-rings {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent-yellow);
+  opacity: 0;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.ring-2 {
+  animation-delay: 0.4s;
+}
+.ring-3 {
+  animation-delay: 0.8s;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.betting-text {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--accent-yellow);
+  text-shadow: var(--glow-yellow);
+}
+
+.crashed .multiplier-value {
+  animation: flicker 0.5s ease 0.6s;
+}

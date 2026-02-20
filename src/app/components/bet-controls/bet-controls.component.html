@@ -1,0 +1,39 @@
+<div class="bet-controls">
+  <div class="bet-input">
+    <label>BET AMOUNT</label>
+
+    <input
+      type="number"
+      min="1"
+      step="1"
+      [value]="betAmount"
+      (input)="onAmountChange($any($event.target).valueAsNumber)"
+      [disabled]="phase !== 'betting' || isPlacingBet || betPlaced"
+    />
+
+    <span class="currency">USD</span>
+  </div>
+
+  <button
+    class="action-btn"
+    [disabled]="isButtonDisabled"
+    (click)="onMainAction()"
+    [class.btn-place]="canPlaceBet"
+    [class.btn-cashout]="canCashout"
+  >
+    <ng-container *ngIf="canPlaceBet">PLACE BET</ng-container>
+    <ng-container *ngIf="canCashout">CASH OUT</ng-container>
+    <ng-container *ngIf="isPlacingBet">PLACING BET...</ng-container>
+    <ng-container *ngIf="isCashingOut">CASHING OUT...</ng-container>
+    <ng-container *ngIf="isWaiting && !isPlacingBet && !isCashingOut">WAITING...</ng-container>
+  </button>
+
+  <div class="cashout-info" *ngIf="cashoutMultiplier !== null && cashoutMultiplier !== undefined">
+    Cashed out &#64; {{ cashoutMultiplier | number:'1.2-2' }}x ·
+    Won $ {{ (betAmount * cashoutMultiplier) | number:'1.2-2' }}
+  </div>
+
+  <div class="potential-win" *ngIf="phase === 'running' && betPlaced && (cashoutMultiplier === null || cashoutMultiplier === undefined)">
+    Potential: $ {{ (betAmount * currentMultiplier) | number:'1.2-2' }}
+  </div>
+</div>

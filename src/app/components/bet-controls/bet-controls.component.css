@@ -1,0 +1,91 @@
+.bet-controls {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.bet-input {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+}
+
+.bet-input label {
+  grid-column: 1 / -1;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+.bet-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgba(255,255,255,0.92);
+  font-size: 1rem;
+  font-family: 'Orbitron', sans-serif;
+  padding: 6px 0;
+}
+
+.bet-input input:disabled {
+  opacity: 0.6;
+}
+
+.currency {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.80);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.action-btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.action-btn.btn-place:not(:disabled) {
+  border-color: rgba(255,215,0,0.35);
+  box-shadow: 0 0 18px rgba(255,215,0,0.12);
+  color: rgba(255,215,0,0.95);
+}
+
+.action-btn.btn-cashout:not(:disabled) {
+  border-color: rgba(0,255,136,0.35);
+  box-shadow: 0 0 18px rgba(0,255,136,0.12);
+  color: rgba(0,255,136,0.95);
+}
+
+.cashout-info,
+.potential-win {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.75);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+}
